@@ -40,7 +40,7 @@ export default function Dashboard() {
   });
 
   const [transactions, setTransactions] = useState([]);
-  const [filter, setFilter] = useState("all");
+  const [filter] = useState("all");
   const [stats, setStats] = useState({ income: 0, expense: 0, balance: 0 });
   const [chartData, setChartData] = useState([]);
 
@@ -227,12 +227,21 @@ export default function Dashboard() {
 }
 
 // 🔹 Small reusable components
-const Stat = ({ title, value, color }) => (
-  <div className={`bg-${color}-50 border-l-4 border-${color}-500 p-4 rounded`}>
-    <h3>{title}</h3>
-    <p className="text-2xl font-bold">₹{value}</p>
-  </div>
-);
+const Stat = ({ title, value, color }) => {
+  const styles = {
+    green: "bg-green-50 border-green-500",
+    red: "bg-red-50 border-red-500",
+    blue: "bg-blue-50 border-blue-500",
+  };
+
+  return (
+    <div className={`border-l-4 p-4 rounded ${styles[color]}`}>
+      <h3>{title}</h3>
+      <p className="text-2xl font-bold">₹{value}</p>
+    </div>
+  );
+};
+
 
 const ChartSection = ({ pieData, chartData, COLORS }) => (
   <>
